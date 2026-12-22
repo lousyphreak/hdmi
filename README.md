@@ -62,6 +62,22 @@ This project is dual-licensed under MIT and Apache 2.0.
 	- [ ] Pixel repetition
 
 
+### Video Mode
+
+The video mode is an input, so it can be changed at runtime. It is described by `hdmi_pkg::video_mode_t` in `src/hdmi_pkg.sv`, whose fields match an EDID Detailed Timing Descriptor. `hdmi_pkg::cta_video_mode(code)` returns the modes in the table below, e.g. `.video_mode(hdmi_pkg::cta_video_mode(4))` for a fixed 720p output.
+
+The mode is captured while `reset` is high, so at least one reset is needed. To switch modes:
+
+1. Assert `reset`.
+1. Change `video_mode` and the pixel clocks.
+1. Release `reset` at least 4 pixel clocks after both are stable.
+
+`clk_audio` can be any clock at the audio sample rate. It does not need to be derived from the pixel clock and can keep running while the mode changes.
+
+A mode needs at least 62 pixels of horizontal blanking to send audio and InfoFrames.
+
+`make -C test/runtime_tb` tests mode switching. It requires Verilator.
+
 ### Pixel Clock
 
 You'll need to set up a PLL for producing the two HDMI clocks. The pixel clock for each supported format is shown below:

@@ -1,4 +1,5 @@
 files = [
+    "hdmi_pkg.sv",
     "hdmi.sv",
     "tmds_channel.sv",
     "packet_assembler.sv",

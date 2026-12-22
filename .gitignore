@@ -28,6 +28,8 @@ db
 *.done
 *.pow.*
 Makefile
+!test/runtime_tb/Makefile
+obj_dir/
 project
 project.tcl
 files.tcl
