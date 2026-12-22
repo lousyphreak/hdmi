@@ -64,6 +64,8 @@ module hdmi
     // 4 pixel clocks after both are stable. The first reset is needed even if the mode never changes.
     // clk_audio may keep running throughout and does not need to be related to clk_pixel.
     input hdmi_pkg::video_mode_t video_mode,
+    // Color for the position that cx and cy had one clk_pixel cycle earlier, so register it (see below).
+    // If it is combinational instead, the picture moves left by one pixel.
     input logic [23:0] rgb,
     input logic [AUDIO_BIT_WIDTH-1:0] audio_sample_word [1:0],
 
